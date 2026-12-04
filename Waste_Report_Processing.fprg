@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Waste Report Processing - Based on Original Project"/>
+        <attribute name="authors" value="Student Project"/>
+        <attribute name="about" value="Flowchart extracted from the report-processing branch of Sierra_Leone_Waste_Reporting_System.fprg."/>
+        <attribute name="saved" value="2026-12-04 11:56:47 AM"/>
+        <attribute name="created" value=""/>
+        <attribute name="edited" value=""/>
+        <attribute name="edited" value="V29ybGQgTWFydCBDb21wdXRlcnM7R0VPVEVDSDI5MDk0OzIwMjYtMTItMDQ7MTE6NTY6NDcgQU07MTs0MTAz"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="communityname" type="String" array="False" size=""/>
+            <declare name="problemtype" type="String" array="False" size=""/>
+            <declare name="urgency" type="Integer" array="False" size=""/>
+            <declare name="priority" type="String" array="False" size=""/>
+            <output expression="&quot;WASTE REPORT PROCESSING&quot;" newline="True"/>
+            <output expression="&quot;Enter your community (for example: Kissy, Waterloo, or Bo):&quot;" newline="True"/>
+            <input variable="communityname"/>
+            <output expression="&quot;What is the problem? (overflowing bin / illegal dumping / no bin):&quot;" newline="True"/>
+            <input variable="problemtype"/>
+            <output expression="&quot;How urgent is it? Enter 1 (low), 2 or 3 (medium), or 4 (very urgent):&quot;" newline="True"/>
+            <input variable="urgency"/>
+            <if expression="urgency &lt; 1 or urgency &gt; 4">
+                <then>
+                    <output expression="&quot;Invalid urgency. Please enter a number from 1 to 4.&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="urgency &gt;= 4">
+                        <then>
+                            <assign variable="priority" expression="HIGH"/>
+                            <output expression="&quot;Your problemtype report has been recorded for communityname &quot;" newline="True"/>
+                            <output expression="&quot;Priority: priority&quot;" newline="True"/>
+                            <output expression="&quot;Urgent: contact your local council or community leader.&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="urgency &gt;= 2">
+                                <then>
+                                    <assign variable="priority" expression="MEDIUM"/>
+                                    <output expression="&quot;Your problemtype report has been recorded for &amp;quot; &amp;amp; communityname&quot;" newline="True"/>
+                                    <output expression="&quot;Priority: priority&quot;" newline="True"/>
+                                    <output expression="&quot;Please contact your local council or use a designated waste site in the meantime.&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <assign variable="priority" expression="LOW"/>
+                                    <output expression="&quot;Your problemtype &amp;amp; &amp;quot; report has been recorded for  communityname&quot;" newline="True"/>
+                                    <output expression="&quot;Priority: priority&quot;" newline="True"/>
+                                    <output expression="&quot;Please use a designated waste site in the meantime.&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;NOTE: Keep your community clean. Health is wealth.&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
